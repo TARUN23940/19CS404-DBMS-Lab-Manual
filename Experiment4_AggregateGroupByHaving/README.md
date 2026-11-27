@@ -38,123 +38,198 @@ HAVING condition;
 
 **Question 1**
 --
--- Paste Question 1 here
+-- How many patients are there in each age group category (e.g., under 20, 20-30, 30-40, etc.)?
+
+Sample table: Patients Table
 
 ```sql
--- Paste your SQL code below for Question 1
+-- select 
+    case 
+        when Age <20 then 'Under 20'
+        when Age BETWEEN 20 and 31 then '20-30'
+        when Age between 30 and 41 then '31-40'
+        when Age between 40 and 50 then '41-50'
+        else 'Above 50'
+    end as AgeGroup,
+    count(*) as TotalPatients
+from (
+    select cast ((julianday('now')-julianday(DateOfBirth))/365.25 as INTEGER )as Age
+    from Patients 
+    )
+group by AgeGroup;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="702" height="512" alt="image" src="https://github.com/user-attachments/assets/2c4faf48-2da9-4b46-9320-5fb3b7305d11" />
 
 **Question 2**
 ---
--- Paste Question 2 here
+What is the most common diagnosis among patients?
+
+Sample table:MedicalRecords Table
+
 
 ```sql
--- Paste your SQL code below for Question 2
+select 
+    Diagnosis,
+    count(*)as DiagnosisCount 
+from MedicalRecords
+group by Diagnosis
+order by DiagnosisCount DESC
+limit 1;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="823" height="365" alt="image" src="https://github.com/user-attachments/assets/42065c75-41ef-4d19-b59a-803dbb3abe56" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+How many patients have expired insurance coverage for each insurance company?
 
+Sample table:Insurance Table
 ```sql
--- Paste your SQL code below for Question 3
+select InsuranceCompany,
+    count(*) as TotalExpiredPatients
+from Insurance 
+group by InsuranceCompany;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="855" height="748" alt="image" src="https://github.com/user-attachments/assets/63cb0f44-14bd-41bf-93e4-be40e8f4c9b5" />
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query to find the average length of names for people living in Chennai?
 
+Table: customer
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT   
+city        TEXT
+email       TEXT
+phone       INTEGER
 ```sql
--- Paste your SQL code below for Question 4
+select avg(length(name)) as avg_name_length
+from customer
+where city='Chennai';
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="418" height="385" alt="image" src="https://github.com/user-attachments/assets/4bd85a48-e12b-45df-81fa-cb5f206a3d92" />
 
 **Question 5**
 ---
--- Paste Question 5 here
+Write a SQL query to find the average length of email addresses (in characters):
 
+Table: customer
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+city        TEXT
+email       TEXT
+phone       INTEGER
 ```sql
--- Paste your SQL code below for Question 5
+select avg(length(email)) as avg_email_length
+from customer;
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="443" height="372" alt="image" src="https://github.com/user-attachments/assets/2271ec2f-0c57-4dae-b9e3-73da3802be6b" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+Write a SQL query to calculate the average purchase amount of all orders. Return average purchase amount.
 
+Sample table: orders
+
+ord_no      purch_amt   ord_date    customer_id  salesman_id
+
+----------  ----------  ----------  -----------  -----------
+
+70001       150.5       2012-10-05  3005         5002
+
+70009       270.65      2012-09-10  3001         5005
+
+70002       65.26       2012-10-05  3002         5001
 ```sql
--- Paste your SQL code below for Question 6
+select avg(purch_amt) as AVERAGE
+from orders;
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="342" height="360" alt="image" src="https://github.com/user-attachments/assets/cf7a686a-4da3-4c39-b331-029509717a1e" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+Write a SQL query to calculate the total number of working hours of all employees
 
+Sample table: employee1
 ```sql
--- Paste your SQL code below for Question 7
+select sum(workhour) as 'Total working hours'
+from employee1;
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="503" height="360" alt="image" src="https://github.com/user-attachments/assets/9f32db61-4954-414d-8835-c6c071a10b3d" />
 
 **Question 8**
 ---
--- Paste Question 8 here
+Write the SQL query that achieves the grouping of data by occupation, calculates the average work hours for each occupation, and includes only those occupations where the average work hour falls between 10 and 12.
 
+Sample table: employee1
 ```sql
--- Paste your SQL code below for Question 8
+select occupation, AVG(workhour)
+from employee1
+group by occupation
+having AVG(workhour)between 10 and 12;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="597" height="436" alt="image" src="https://github.com/user-attachments/assets/2bc92819-51e7-4316-8f6a-cb527f83de3c" />
 
 **Question 9**
 ---
--- Paste Question 9 here
+Write the SQL query that accomplishes the grouping of data by joining date (jdate), calculates the maximum work hours for each date, and excludes dates where the maximum work hour is not greater than 12.
 
+Sample table: employee1
 ```sql
--- Paste your SQL code below for Question 9
+select jdate,MAX(workhour)
+from employee1
+group by jdate
+having max(workhour) >12;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="597" height="436" alt="image" src="https://github.com/user-attachments/assets/15312872-f4f9-413b-8af0-89466723f49c" />
 
 **Question 10**
 ---
--- Paste Question 10 here
+Write the SQL query that achieves the grouping of data by city, calculates the average income for each city, and includes only those cities where the average income is greater than 500,000.
 
+Sample table: employee
 ```sql
--- Paste your SQL code below for Question 10
+select city, AVG(income)
+from employee
+group by city
+having avg(income)>500000;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="566" height="492" alt="image" src="https://github.com/user-attachments/assets/3d12b53b-4dfd-4329-a83a-7dfc9b41adf8" />
 
 
 ## RESULT
