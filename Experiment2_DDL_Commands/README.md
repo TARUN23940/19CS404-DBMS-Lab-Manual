@@ -105,124 +105,189 @@ CREATE TABLE Table_Name (
 
 **Question 1**
 --
--- Paste Question 1 here
-
+Create a table named Products with the following constraints:
+ProductID as INTEGER should be the primary key.
+ProductName as TEXT should be unique and not NULL.
+Price as REAL should be greater than 0.
+StockQuantity as INTEGER should be non-negative.
 ```sql
--- Paste your SQL code below for Question 1
+CREATE TABLE Products(
+ProductID INTEGER PRIMARY KEY,
+ProductName TEXT UNIQUE NOT NULL,
+Price REAL CHECK(Price>0),
+StockQuantity INTEGER CHECK(StockQuantity>=0)
+);
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1198" height="287" alt="image" src="https://github.com/user-attachments/assets/ff7092cf-a627-4d0c-9f40-1707297562ca" />
 
 **Question 2**
 ---
--- Paste Question 2 here
-
+Insert a customer with CustomerID 301, Name Michael Jordan, Address 123 Maple St, City Chicago, and ZipCode 60616 into the Customers table.
 ```sql
--- Paste your SQL code below for Question 2
+INSERT INTO Customers(CustomerID,Name, Address,City,Zipcode) VALUES(301,"Michael Jordan","123 Maple St","Chicago",60616);
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1200" height="247" alt="image" src="https://github.com/user-attachments/assets/4292bf15-2324-4c5b-a157-ac375c3350d4" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+Insert all students from Archived_students table into the Student_details table.
 
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           RollNo      INT           0                       1
+1           Name        VARCHAR(100)  0                       0
+2           Gender      VARCHAR(10)   0                       0
+3           Subject     VARCHAR(50)   0                       0
+4           MARKS       INT           0                       0
 ```sql
--- Paste your SQL code below for Question 3
+INSERT INTO Student_details(RollNo,Name,Gender,Subject,Marks) SELECT RollNo,Name,Gender,Subject,Marks FROM Archived_students;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1206" height="301" alt="image" src="https://github.com/user-attachments/assets/80411f8d-a873-4e5b-b0fb-9f16f973ef2c" />
 
 **Question 4**
 ---
--- Paste Question 4 here
-
+Create a table named Invoices with the following constraints:
+InvoiceID as INTEGER should be the primary key.
+InvoiceDate as DATE.
+Amount as REAL should be greater than 0.
+DueDate as DATE should be greater than the InvoiceDate.
+OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
 ```sql
--- Paste your SQL code below for Question 4
+CREATE TABLE Invoices(
+InvoiceID INTEGER PRIMARY KEY,
+InvoiceDate DATE,
+Amount REAL CHECK(Amount>0),
+DueDate DATE CHECK(DueDate>InvoiceDate),
+OrderID INTEGER,
+FOREIGN KEY(OrderID)
+REFERENCES Orders(OrderID));
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1205" height="288" alt="image" src="https://github.com/user-attachments/assets/2a990a99-4c09-4e96-b09b-b740cac6a538" />
 
 **Question 5**
 ---
--- Paste Question 5 here
-
+Write an SQL query to add a new column email of type TEXT to the Student_details table, and ensure that this column cannot contain NULL values and make default value as 'Invalid'
 ```sql
--- Paste your SQL code below for Question 5
+ALTER TABLE Student_details ADD COLUMN email TEXT DEFAULT 'Invalid' NOT NULL;
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="1207" height="237" alt="image" src="https://github.com/user-attachments/assets/7d9146d0-a214-427a-bc3e-d0b488e466cc" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+In the Cusomers table, insert a record where some fields are NULL, another record where all fields are filled without any NULL values, and a third record where some fields are filled, and others are left as NULL.
 
+CustomerID  Name          Address      City        ZipCode
+----------  ------------  ----------   ----------  ----------
+306         Diana Prince  Themyscira
+307         Bruce Wayne   Wayne Manor  Gotham      10007
+308         Peter Parker  Queens                   11375
 ```sql
--- Paste your SQL code below for Question 6
+INSERT INTO Customers(CustomerID,Name,Address) VALUES (306,"Diana Prince","Themyscira");
+INSERT INTO Customers(CustomerID,Name,Address,City,Zipcode) VALUES(307,"Bruce Wayne","Wayne Manor","Gotham",10007);
+INSERT INTO Customers(CustomerID,Name,Address,City,Zipcode) VALUES(308,"Peter Parker","Queens",NULL,11375);
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1206" height="291" alt="image" src="https://github.com/user-attachments/assets/7d3a01c5-8dcd-4e0b-8078-3643d4e80ad6" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+Create a table named Reviews with the following columns:
 
+ReviewID as INTEGER
+ProductID as INTEGER
+Rating as REAL
+ReviewText as TEXT
 ```sql
--- Paste your SQL code below for Question 7
+CREATE TABLE Reviews(
+ReviewID INTEGER,
+ProductID INTEGER,
+Rating REAL,
+ReviewText TEXT
+);
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1203" height="403" alt="image" src="https://github.com/user-attachments/assets/03f5b424-b583-441d-bb35-c2763955cf16" />
 
 **Question 8**
 ---
--- Paste Question 8 here
-
+Create a new table named contacts with the following specifications:
+contact_id as INTEGER and primary key.
+first_name as TEXT and not NULL.
+last_name as TEXT and not NULL.
+email as TEXT.
+phone as TEXT and not NULL with a check constraint to ensure the length of phone is at least 10 characters.
 ```sql
--- Paste your SQL code below for Question 8
+CREATE TABLE contacts(
+contact_id INTEGER PRIMARY KEY,
+first_name TEXT NOT NULL,
+last_name TEXT NOT NULL,
+email TEXT,
+phone TEXT NOT NULL CHECK(LENGTH(phone)>=10)
+);
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1211" height="326" alt="image" src="https://github.com/user-attachments/assets/71705e05-d0fc-4203-b838-2828af0eac2e" />
 
 **Question 9**
 ---
--- Paste Question 9 here
-
+Write a SQL Query  to change the name of attribute "name" to "first_name"  and add mobilenumber as number ,DOB as Date in the table Companies. 
 ```sql
--- Paste your SQL code below for Question 9
+ALTER TABLE Companies RENAME COLUMN name TO first_name;
+ALTER TABLE Companies ADD COLUMN mobilenumb number;
+ALTER TABLE Companies ADD COLUMN DOB Date;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1200" height="397" alt="image" src="https://github.com/user-attachments/assets/6ec18867-d1fb-4ec9-9b2c-98123a63b67f" />
 
 **Question 10**
 ---
--- Paste Question 10 here
+Create a new table named item with the following specifications and constraints:
+item_id as TEXT and as primary key.
+item_desc as TEXT.
+rate as INTEGER.
+icom_id as TEXT with a length of 4.
+icom_id is a foreign key referencing com_id in the company table.
+The foreign key should cascade updates and deletes.
+item_desc and rate should not accept NULL.
 
 ```sql
--- Paste your SQL code below for Question 10
+CREATE TABLE item(
+item_id TEXT PRIMARY KEY,
+item_desc TEXT NOT NULL,
+rate INTEGER NOT NULL,
+icom_id TEXT CHECK(LENGTH(icom_id)=4),
+FOREIGN KEY(icom_id) REFERENCES company(com_id)
+ON UPDATE CASCADE
+ON DELETE CASCADE
+);
 ```
 
 **Output:**
 
-![Output10](output.png)
-
+<img width="1198" height="352" alt="Screenshot 2026-11-30 110450" src="https://github.com/user-attachments/assets/2ac43584-a563-4792-ab11-cdcbb0b13bc4" />
 
 ## RESULT
 Thus, the SQL queries to implement different types of constraints and DDL commands have been executed successfully.
