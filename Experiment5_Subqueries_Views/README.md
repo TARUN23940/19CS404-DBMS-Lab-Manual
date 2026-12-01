@@ -38,123 +38,220 @@ DROP VIEW view_name;
 
 **Question 1**
 --
--- Paste Question 1 here
+Write a query to display all the customers whose ID is the difference between the salesperson ID of Mc Lyon and 2001.
+
+salesman table
+
+name            | type
+--------------- | ---------------
+salesman_id      |numeric(5)
+name            | varchar(30)
+city             |varchar(15)
+commission      | decimal(5,2)
+
+customer table
+
+name        | type
+----------- | ----------
+customer_id | int
+cust_name   | text
+city        | text
+grade       | int
+salesman_id | int
 
 ```sql
--- Paste your SQL code below for Question 1
+select * from customer
+where customer_id in (select salesman_id -2001 from salesman where name like '%MC Lyon%');
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1273" height="367" alt="image" src="https://github.com/user-attachments/assets/65c49fe2-85a0-4187-9f0e-ea0281473701" />
 
 **Question 2**
 ---
--- Paste Question 2 here
+From the following tables, write a SQL query to find all the orders generated in New York city. Return ord_no, purch_amt, ord_date, customer_id and salesman_id.
+
+SALESMAN TABLE
+
+name        |       type
+-----------  |      ----------
+salesman_id | numeric(5)
+name         |varchar(30)
+city         |varchar(15)
+commission   |decimal(5,2)
+
+ORDERS TABLE
+
+name       |     type
+----------  |    ----------
+ord_no      | int
+purch_amt    |real
+ord_date     |text
+customer_id  |int
+salesman_id  |int
 
 ```sql
--- Paste your SQL code below for Question 2
+select ord_no,purch_amt,ord_date,customer_id,salesman_id
+from ORDERS
+where salesman_id IN (select salesman_id from salesman where city='New York');
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1262" height="548" alt="image" src="https://github.com/user-attachments/assets/28933677-cb1c-42d1-a855-9478ec621d81" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+Write a SQL query that retrieves the names of students and their corresponding grades, where the grade is equal to the maximum grade achieved in each subject.
+
+Sample table: GRADES (attributes: student_id, student_name, subject, grade)
 
 ```sql
--- Paste your SQL code below for Question 3
+select student_name,grade
+from grades
+where(subject,grade) in (select subject,MAX(grade) from grades group by subject);
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="840" height="500" alt="image" src="https://github.com/user-attachments/assets/9b442946-13b9-48cc-8985-14bd1a6194c1" />
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose salary is EQUAL TO $1500.
+
+Sample table: CUSTOMERS
+
+ID         | NAME      |  AGE       | ADDRESS     |SALARY
+----------  |---------- | ---------- | ----------  |----------
+1          |Ramesh    | 32           | Ahmedabad    | 2000
+2          |Khilan      |  25         |     Delhi    |             1500
+3          |Kaushik     | 23           |   Kota       |           2000
+4          |Chaitali     |  25          |   Mumbai     |       6500
+5          |Hardik       | 27            |  Bhopal      |        8500
+6          |Komal        | 22             | Hyderabad    |   4500
+7          |Muffy         | 24            |Indore         |   10000
 
 ```sql
--- Paste your SQL code below for Question 4
+select * from customers where SALARY=1500;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1265" height="408" alt="image" src="https://github.com/user-attachments/assets/700b1c49-0732-4e79-8760-e6426ce2c137" />
 
 **Question 5**
 ---
--- Paste Question 5 here
+Write a SQL query to List departments with names longer than the average length
 
+Departments Table (attributes: department_id, department_name)
 ```sql
--- Paste your SQL code below for Question 5
+select department_id as depar,department_name
+from departments
+where length(department_name)>(select avg(length(department_name)) from departments);
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="647" height="477" alt="image" src="https://github.com/user-attachments/assets/9228ff02-f2c7-4150-afbe-ad2a7b350310" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+Write a SQL query that retrieves the all the columns from the Table Grades, where the grade is equal to the minimum grade achieved in each subject.
 
+Sample table: GRADES (attributes: student_id, student_name, subject, grade)
 ```sql
--- Paste your SQL code below for Question 6
+select * from grades where (subject,grade) in (
+    select subject,min(grade) from grades group by subject);
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1262" height="526" alt="image" src="https://github.com/user-attachments/assets/0a23486f-1a99-46bc-a78f-a79a9e023742" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose Address as Delhi
+
+Sample table: CUSTOMERS
+ID         | NAME      |  AGE       | ADDRESS     |SALARY
+----------  |---------- | ---------- | ----------  |----------
+1          |Ramesh    | 32           | Ahmedabad    | 2000
+2          |Khilan      |  25         |     Delhi    |             1500
+3          |Kaushik     | 23           |   Kota       |           2000
+4          |Chaitali     |  25          |   Mumbai     |       6500
+5          |Hardik       | 27            |  Bhopal      |        8500
+6          |Komal        | 22             | Hyderabad    |   4500
+7          |Muffy         | 24            |Indore         |   10000
 
 ```sql
--- Paste your SQL code below for Question 7
+select * from customers where ADDRESS='Delhi';
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1198" height="408" alt="image" src="https://github.com/user-attachments/assets/e2b1c885-c087-4589-89be-3ce0566ffd4d" />
 
 **Question 8**
 ---
--- Paste Question 8 here
+Write a SQL query to Retrieve the medications with dosages equal to the highest dosage
 
+Table Name: Medications (attributes: medication_id, medication_name, dosage)
 ```sql
--- Paste your SQL code below for Question 8
+select * from medications
+where dosage=(select max(dosage) from medications);
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="903" height="458" alt="image" src="https://github.com/user-attachments/assets/f4dabffb-cb91-49ac-a7f7-6bbbe5e61b95" />
 
 **Question 9**
 ---
--- Paste Question 9 here
+Write a SQL query to Find employees who have an age less than the average age of employees with incomes over 1 million
+
+Employee Table
+
+name          |   type
+------------   |---------------
+id              |      INTEGER
+name            |  TEXT
+age             |    INTEGER
+city             |    TEXT
+income          | INTEGER
 
 ```sql
--- Paste your SQL code below for Question 9
+select * from employee
+where age<(select avg(age) from employee where income>1000000);
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1260" height="496" alt="image" src="https://github.com/user-attachments/assets/c0c523e7-4024-4b76-8a53-9f1bc3014a60" />
 
 **Question 10**
 ---
--- Paste Question 10 here
+Write a SQL query to Retrieve the names and cities of customers who have the same city as customers with IDs 3 and 7
+
+SAMPLE TABLE: customer
+
+name            | type
+--------------- | ---------------
+id              | INTEGER
+name            | TEXT
+city            | TEXT
+email           | TEXT
+phone           | INTEGER
 
 ```sql
--- Paste your SQL code below for Question 10
+select name,city
+from customer
+where city in(select city from customer where id in (3,7));
 ```
 
 **Output:**
-
-![Output10](output.png)
+<img width="657" height="517" alt="Screenshot 2026-12-01 153402" src="https://github.com/user-attachments/assets/2fe8f100-3a4b-4ae2-a7c9-1189f64ec296" />
 
 
 ## RESULT
