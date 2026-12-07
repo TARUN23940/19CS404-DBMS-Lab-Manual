@@ -1,4 +1,4 @@
-<img width="979" height="359" alt="443687316-ecc87ff2-45bf-4704-a810-cb7cc1237562" src="https://github.com/user-attachments/assets/2466a6e9-ac35-4660-bb3c-f3fc2f31425c" /><img width="1013" height="344" alt="443681458-cf784a26-031d-4297-acdd-c00325826c7f" src="https://github.com/user-attachments/assets/e594f265-351c-453b-a9e8-556e8cc99814" /># Experiment 10: PL/SQL – Triggers
+## Experiment 10: PL/SQL – Triggers
 
 ## AIM
 To write and execute PL/SQL trigger programs for automating actions in response to specific table events like INSERT, UPDATE, or DELETE.
